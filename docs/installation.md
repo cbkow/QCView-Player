@@ -68,6 +68,15 @@ See the [QCBridge](/qcbridge/) page for installation and usage guides for the ad
 
 ## Version History
 
+What's new in 3.0.8
+
+- **Camera RAW clips, with QCRAW** — QCView opens camera RAW clips through [QCRAW](/qcraw/), a separate free player. With QCRAW installed, drop a `.braw`, `.r3d` or `.nev` clip on QCView like any other media: QCView starts QCRAW in the background and receives finished frames and sound from it. Without it, QCView says so and offers a button to the page.
+- **RAW in the Project Panel and the Inspector** — these clips sit under their own **RAW** header. The Inspector's **Source** group shows the clip's facts and a **Decode size** row (Automatic, Full, Half, Quarter, Eighth); a **RAW** group holds the clip's own settings, each change shown at once, with **As shot** to put them back. With color management off, a **View** row picks Auto, Video or Linear.
+- **Frames kept on the graphics card (Windows)** — frames from QCRAW can stay on the GPU on their way to the screen. Settings ▸ Performance ▸ "Keep frames from other programs on the GPU", on by default.
+- **Compact Mode: more on the bar** — the glass bar gains the controls the other players' bars have.
+- **Fixed: a crash on some files** — a file whose video stream has no decoder could end QCView while it was being opened.
+- **Inspector** — no Range rows for sources that are read frame by frame.
+
 What's new in 3.0.7
 
 - **Compact Mode: the picture fills the window** — the strip under the picture is gone. Its controls (timecode, rewind, play / pause, fast-forward, the scrub line, the pin and exit) sit on a glass bar over the foot of the picture. The bar shows while the pointer moves over the window and fades when the pointer leaves or has rested for two seconds.

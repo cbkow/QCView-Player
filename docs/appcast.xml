@@ -28,6 +28,22 @@
     <language>en</language>
     <!-- @@APPCAST_INSERT@@ -->
     <item>
+      <title>Version 3.0.8</title>
+      <link>https://qcview.app/installation/</link>
+      <sparkle:version>3.0.8</sparkle:version>
+      <sparkle:shortVersionString>3.0.8</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[
+        <ul><li>See the release notes at https://github.com/cbkow/QCView-Player/releases/tag/v3.0.8</li></ul>
+      ]]></description>
+      <pubDate>Tue, 01 Dec 2026 21:05:07 -0500</pubDate>
+      <enclosure
+        url="https://github.com/cbkow/QCView-Player/releases/download/v3.0.8/QCView-MacOS.dmg"
+        sparkle:edSignature="0Z6rgqrVFhoQ4/RTUFGT1JmIiTbH6xuREIbgigpuPQIe0teYnbgXbl5su6ztzZHj8aaj4ZH0uwSSEN5iOegUAw=="
+        length="46429191"
+        type="application/octet-stream" />
+    </item>
+    <item>
       <title>Version 3.0.7</title>
       <link>https://qcview.app/installation/</link>
       <sparkle:version>3.0.7</sparkle:version>
