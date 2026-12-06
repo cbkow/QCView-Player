@@ -68,6 +68,40 @@ See the [QCBridge](/qcbridge/) page for installation and usage guides for the ad
 
 ## Version History
 
+What's new in 3.0.8
+
+- **Camera RAW clips, with QCRAW** — QCView opens camera RAW clips through [QCRAW](/qcraw/), a separate free player. With QCRAW installed, drop a `.braw`, `.r3d` or `.nev` clip on QCView like any other media: QCView starts QCRAW in the background and receives finished frames and sound from it. Without it, QCView says so and offers a button to the page.
+- **RAW in the Project Panel and the Inspector** — these clips sit under their own **RAW** header. The Inspector's **Source** group shows the clip's facts and a **Decode size** row (Automatic, Full, Half, Quarter, Eighth); a **RAW** group holds the clip's own settings, each change shown at once, with **As shot** to put them back. With color management off, a **View** row picks Auto, Video or Linear.
+- **Frames kept on the graphics card (Windows)** — frames from QCRAW can stay on the GPU on their way to the screen. Settings ▸ Performance ▸ "Keep frames from other programs on the GPU", on by default.
+- **Compact Mode: more on the bar** — the glass bar gains the controls the other players' bars have.
+- **Fixed: a crash on some files** — a file whose video stream has no decoder could end QCView while it was being opened.
+- **Inspector** — no Range rows for sources that are read frame by frame.
+
+What's new in 3.0.7
+
+- **Compact Mode: the picture fills the window** — the strip under the picture is gone. Its controls (timecode, rewind, play / pause, fast-forward, the scrub line, the pin and exit) sit on a glass bar over the foot of the picture. The bar shows while the pointer moves over the window and fades when the pointer leaves or has rested for two seconds.
+- **Compact Mode: the timecode stays** — while the bar is away, the timecode remains on a small plate at the bottom left. Click the timecode in the bar to turn that off or back on; the choice is remembered.
+- **Compact Mode: the window** — on macOS the window keeps its rounded corners and edge line. On Windows it has a shadow and can be resized from its edges and corners. Dragging the picture moves the window, whatever the "Drag viewport to move window" setting says.
+
+What's new in 3.0.6
+
+- **Fixed: Quick Look previews were half size (macOS)** — on a Retina screen 3.0.5's previews of EXR and MXF files opened at half the width and height of the system's own. They now open at the picture's full size, fitted to the screen.
+- **Windows** — this is the first Windows version with 3.0.5's Compact Mode buttons, grey EXR layers and scrolling dropdowns.
+
+What's new in 3.0.5
+
+- **Quick Look for EXR and MXF (macOS)** — press `Space` on an EXR or an MXF in Finder. An EXR shows with a layer picker and a Color picker (minColor's built-in presets); a choice carries to the next file in the folder, so the arrow keys step through a render on one layer. An MXF plays with sound, a playbar, timecode, mute, held rewind and fast-forward, and QCView's keys after a click on the picture. MXF files also get their first frame as their Finder icon. See [Quick Look](/quicklook/).
+- **Compact Mode: rewind and fast-forward** — the strip has the transport row's two hold buttons either side of play (`J` and `L`).
+- **EXR: layers without RGB** — a layer of one channel, such as depth or a matte, is shown in grey.
+- **Long lists in a small window** — a dropdown that does not fit opens on the side with more room, stays inside the window and scrolls.
+
+What's new in 3.0.4
+
+- **ProRes RAW** — plays again (3.0 to 3.0.3 showed no picture), now with the color built on the GPU and the clip's own color data applied: levels, white balance, the camera's matrix and gain. The picture reaches the color chain as linear Rec.2020; a ProRes RAW clip with no chain of its own starts minColor with that input.
+- **More cameras in minColor** — Apple Log and Apple Log 2, Canon Log 2 and Log 3, Blackmagic Film Gen 5 and DJI D-Log, each with its gamut and a built-in preset. They are listed with the other cameras.
+- **Menu names** — the wide-gamut camera space and its log curve read *DWG* and *DWG Intermediate* in minColor's lists. Saved choices are unaffected.
+- **Fixed: thumbnails of a turned clip** — after a clip with the same color tags and another rotation, a clip's thumbnails could keep the first clip's turn.
+
 What's new in 3.0.3
 
 - **Pen path** — a new drawing tool for notes: click for corners, drag for curves, click the first point to close; `Enter`, `Esc` or a right click ends a path. Four path tools appear beside it: select points, add a point, remove a point, and corner or curve.
