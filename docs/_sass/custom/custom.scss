@@ -2,7 +2,9 @@
    the files are the landing page's. */
 @font-face { font-family: "Geist"; src: url("../landing/fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Geist"; src: url("../landing/fonts/Geist-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("../landing/fonts/Geist-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("../landing/fonts/GeistMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("../landing/fonts/GeistMono-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Geist Serif"; src: url("../landing/fonts/GeistSerif-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 
 .main-content h1, .main-content h2, .main-content h3 {
