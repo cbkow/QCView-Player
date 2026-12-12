@@ -1,7 +1,9 @@
 /* The landing page (layout `landing`). Colours, radii and type are the apps' own design tokens
-   (min-theme in the minplatform repository): Geist and Geist Mono are bundled under fonts/ (SIL OFL 1.1). */
+   (min-theme in the minplatform repository): Geist, Geist Mono and Geist Serif are bundled under fonts/ (SIL OFL 1.1).
+   Headings are set in Geist Serif, as a note's headings are in minNotes; it has one weight. */
 @font-face { font-family: "Geist"; src: url("fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Geist"; src: url("fonts/Geist-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Geist Serif"; src: url("fonts/GeistSerif-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 
 :root {
@@ -14,12 +16,13 @@
   --subdued: #afafaf;     /* neutral-subdued-content gray-700 */
   --content: #dbdbdb;     /* neutral-content         gray-800 */
   --strong: #f2f2f2;      /* gray-900 */
-  --accent: rgb(64, 105, 253);       /* accent-background  blue-800 */
-  --accent-hover: rgb(86, 129, 255); /* blue-900 */
-  --accent-text: rgb(105, 149, 254); /* blue-1000 */
+  --accent: rgb(18, 45, 154);        /* the apps' selected row, blue-400 */
+  --accent-hover: rgb(26, 58, 195);  /* blue-500 */
+  --accent-text: rgb(86, 129, 255);  /* accent-content, the apps' links, blue-900 */
   --mark: #e9c020;        /* the yellow of the QCView mark */
   --r-s: 4px; --r-m: 8px; --r-l: 10px; --r-xl: 16px;
   --wrap: 1180px;
+  --serif: "Geist Serif", "Geist", Georgia, serif;
   --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
@@ -70,8 +73,8 @@ img { display: block; max-width: 100%; height: auto; }
 /* ---------- hero ---------- */
 .hero { padding: 84px 0 0; text-align: center; }
 .hero h1 {
-  margin: 18px auto 0; max-width: 22ch;
-  font: 700 clamp(34px, 5vw, 56px)/1.06 var(--sans); letter-spacing: -0.03em; color: var(--strong);
+  margin: 18px auto 0; max-width: 30ch;
+  font: 400 clamp(36px, 5.2vw, 60px)/1.06 var(--serif); letter-spacing: -0.015em; color: var(--strong);
   text-wrap: balance;
 }
 .hero p.sub { margin: 22px auto 0; max-width: 60ch; font-size: 19px; color: var(--subdued); text-wrap: pretty; }
@@ -104,7 +107,7 @@ img { display: block; max-width: 100%; height: auto; }
 .feature.flip .wrap { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
 .feature.flip .text { order: 2; }
 .feature h2 {
-  margin: 14px 0 0; font: 700 clamp(28px, 3.2vw, 38px)/1.12 var(--sans); letter-spacing: -0.02em; color: var(--strong);
+  margin: 14px 0 0; font: 400 clamp(30px, 3.4vw, 40px)/1.12 var(--serif); letter-spacing: -0.015em; color: var(--strong);
   text-wrap: balance;
 }
 .feature p { margin: 16px 0 0; color: var(--subdued); font-size: 17px; text-wrap: pretty; }
@@ -117,7 +120,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* ---------- the rest, as a grid of small cards ---------- */
 .also { padding: 112px 0 0; }
 .also h2, .get h2 {
-  margin: 12px 0 0; font: 700 clamp(26px, 3vw, 34px)/1.15 var(--sans); letter-spacing: -0.02em; color: var(--strong);
+  margin: 12px 0 0; font: 400 clamp(28px, 3.2vw, 36px)/1.15 var(--serif); letter-spacing: -0.015em; color: var(--strong);
 }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
 .card { padding: 20px; background: var(--layer-1); border: 1px solid var(--layer-2); border-radius: var(--r-l); }
@@ -131,7 +134,7 @@ kbd, code {
 /* ---------- QCRAW band ---------- */
 .band { margin-top: 112px; padding: 72px 0; background: var(--layer-1); border-block: 1px solid var(--layer-2); }
 .band .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 56px; align-items: center; }
-.band h2 { margin: 14px 0 0; font: 700 clamp(26px, 3vw, 34px)/1.15 var(--sans); letter-spacing: -0.02em; color: var(--strong); }
+.band h2 { margin: 14px 0 0; font: 400 clamp(28px, 3.2vw, 36px)/1.15 var(--serif); letter-spacing: -0.015em; color: var(--strong); }
 .band p { margin: 14px 0 0; color: var(--subdued); font-size: 17px; }
 
 /* ---------- download ---------- */
