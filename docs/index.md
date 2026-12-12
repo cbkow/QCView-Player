@@ -40,7 +40,7 @@ features:
     points:
       - "**minColor**: Input → Highlight Knee → Rendering, with no config file"
       - "**OCIO** with ACES 2.0, ACES 1.3 and Blender configs bundled, or your own"
-      - "**HDR with no mode to pick**: EDR on macOS, an HDR surface on Windows"
+      - "**HDR automatically**: EDR on macOS, an HDR surface on Windows"
       - "**Waveform** in percent on SDR and in nits on HDR, with a peak readout"
       - "**Export LUT** writes a clip's chain out as a `.cube`"
     link: /color/
