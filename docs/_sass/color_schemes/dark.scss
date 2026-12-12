@@ -1,24 +1,25 @@
-// Fluent Dark — Just the Docs
+// The manual in the apps' own colours (min-theme in the minplatform repository), as the landing page has them:
+// the base and its layers for grounds, the apps' link blue for links, the deep blue of a selected row for buttons.
 
-$body-background-color: #1f1f1f;
-$sidebar-color: #1f1f1f;
+$body-background-color: #111111;
+$sidebar-color: #1b1b1b;
 
-$body-text-color: #dcdcdc;
-$body-heading-color: #f0f0f0;
+$body-text-color: #dbdbdb;
+$body-heading-color: #f2f2f2;
 
-$link-color: #3794ff;
-$nav-child-link-color: #3794ff;
+$link-color: rgb(86, 129, 255);
+$nav-child-link-color: rgb(86, 129, 255);
 
-$border-color: #3d3d3d;
+$border-color: #2c2c2c;
 
-$search-background-color: #141414;
-$search-result-preview-color: #999999;
+$search-background-color: #1b1b1b;
+$search-result-preview-color: #afafaf;
 
-$code-background-color: #282828;
-$table-background-color: #1f1f1f;
-$table-border-color: #343434;
+$code-background-color: #222222;
+$table-background-color: #111111;
+$table-border-color: #393939;
 
-$btn-primary-color: #3b608a;
+$btn-primary-color: rgb(18, 45, 154);
 
-$callout-background-color: #101010;
-$callout-border-color: #777777;
+$callout-background-color: #1b1b1b;
+$callout-border-color: #6d6d6d;

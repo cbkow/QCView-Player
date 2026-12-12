@@ -1,2 +1,5 @@
 // Override content width for wider screenshots (default is 50rem/800px)
 $content-width: 80rem;
+// The apps' typefaces (bundled with the landing page, under assets/landing/fonts)
+$body-font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+$mono-font-family: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
