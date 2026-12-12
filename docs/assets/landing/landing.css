@@ -48,6 +48,7 @@ img { display: block; max-width: 100%; height: auto; }
   border-bottom: 1px solid var(--layer-2);
 }
 .top .wrap { display: flex; align-items: center; height: 56px; gap: 28px; }
+.top .logo { display: flex; align-items: center; gap: 10px; font: 700 17px/1 var(--sans); letter-spacing: -0.01em; color: var(--strong); }
 .top .logo img { height: 26px; width: auto; }
 .top nav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; color: var(--subdued); }
 .top nav a:hover { color: var(--strong); }

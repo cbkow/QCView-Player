@@ -12,12 +12,14 @@
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:image" content="{{ page.hero.image | absolute_url }}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{{ '/assets/landing/landing.css' | relative_url }}">
+{% if page.favicon %}<link rel="icon" type="image/png" href="{{ page.favicon | relative_url }}">
+{% endif %}<link rel="stylesheet" href="{{ '/assets/landing/landing.css' | relative_url }}">
 </head>
 <body>
 
 {%- comment -%}
-  The home page. Its words and pictures are the front matter of index.md; this file is only the frame.
+  The home page. Its words and pictures are the front matter of the page that uses this layout (home.html);
+  this file is only the frame. `VERSION` in the macOS download address stands for the page's `version`.
   A line of text may use Markdown (bold, `code`); it goes through `markdownify` with its paragraph tags removed.
 {%- endcomment -%}
 
@@ -30,7 +32,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ page.logo | relative_url }}" alt="{{ page.title }}"></a>
+    <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ page.logo | relative_url }}" alt="{% unless page.logo_text %}{{ page.title }}{% endunless %}">{{ page.logo_text }}</a>
     <nav>
       {%- for f in page.features %}
       <a href="#{{ f.id }}">{{ f.nav | default: f.label }}</a>
@@ -49,7 +51,7 @@
     <h1>{{ page.hero.title }}</h1>
     <p class="sub">{{ page.hero.sub }}</p>
     <div class="cta">
-      <a class="btn primary" href="{{ page.download.mac }}">{{ icon_apple }}<span><small>Download for</small>macOS</span></a>
+      <a class="btn primary" href="{{ page.download.mac | replace: 'VERSION', page.version }}">{{ icon_apple }}<span><small>Download for</small>macOS</span></a>
       <a class="btn" href="{{ page.download.windows }}">{{ icon_windows }}<span><small>Get it from the</small>Microsoft Store</span></a>
     </div>
     <p class="fine">{{ page.hero.fine | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
@@ -117,7 +119,7 @@
     <h2>{{ page.title }} {{ page.version }}</h2>
     <p>{{ page.download.text }}</p>
     <div class="cta">
-      <a class="btn primary" href="{{ page.download.mac }}">{{ icon_apple }}<span><small>Download for</small>macOS</span></a>
+      <a class="btn primary" href="{{ page.download.mac | replace: 'VERSION', page.version }}">{{ icon_apple }}<span><small>Download for</small>macOS</span></a>
       <a class="btn" href="{{ page.download.windows }}">{{ icon_windows }}<span><small>Get it from the</small>Microsoft Store</span></a>
     </div>
     <div class="req">

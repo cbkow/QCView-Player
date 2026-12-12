@@ -1,7 +1,7 @@
 #!/bin/bash
 # update_appcast.sh — add a release to docs/appcast.xml, and set the version shown on the site's home page.
 #
-# The home page (docs/index.md, layout `landing`) shows the current version from the `version` field of its front
+# The home page (docs/home.html, layout `landing`) shows the current version from the `version` field of its front
 # matter. This script sets that field to the version it adds to the feed, so the two cannot drift.
 #
 # docs/ IS the qcview.app site (GitHub Pages, CNAME in docs/CNAME), so the
@@ -29,7 +29,7 @@ DMG="${2:-}"
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APPCAST="$REPO/docs/appcast.xml"
-HOME_PAGE="$REPO/docs/index.md"
+HOME_PAGE="$REPO/docs/home.html"
 SIGN="${SIGN_UPDATE:-$REPO/../minplatform/external/sparkle/bin/sign_update}"
 MIN_OS="13.0"                    # keep in step with the app's minimum macOS (minplatform: packaging/macos)
 [ -f "$APPCAST" ] || { echo "no appcast at $APPCAST" >&2; exit 1; }
@@ -80,7 +80,7 @@ PY
 
 echo "==> added $VERSION to docs/appcast.xml"
 
-# The home page's version: the `version:` line of docs/index.md's front matter (the first block between `---` lines).
+# The home page's version: the `version:` line of docs/home.html's front matter (the first block between `---` lines).
 # A home page it cannot set is reported, not fatal: the feed entry above is already written.
 python3 - "$HOME_PAGE" "$VERSION" <<'PY' || true
 import re, sys
@@ -95,7 +95,7 @@ new, n = re.subn(r'(?m)^version:.*$', f'version: "{version}"', front, count=1)
 if not n:
     sys.exit(f"!!  {path} has no `version:` field in its front matter: set the home page's version by hand")
 open(path, "w").write(text[:m.start(1)] + new + text[m.end(1):])
-print(f"==> set the home page's version to {version} (docs/index.md)")
+print(f"==> set the home page's version to {version} (docs/home.html)")
 PY
 echo "    url    $URL"
 echo "    length $LENGTH"
@@ -103,5 +103,5 @@ echo
 echo "Check the enclosure URL resolves (the asset must already be attached):"
 echo "    curl -sIL '$URL' | head -1"
 echo "Then publish — docs/ is the Pages site:"
-echo "    git add docs/appcast.xml docs/index.md && git commit -m 'appcast: publish $VERSION' && git push"
+echo "    git add docs/appcast.xml docs/home.html && git commit -m 'appcast: publish $VERSION' && git push"
 echo "If the Pages deploy stalls in 'queued', push an empty commit to nudge it."
