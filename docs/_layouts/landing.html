@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.head_title | default: page.title }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.head_title | default: page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ page.hero.image | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{{ '/assets/landing/landing.css' | relative_url }}">
+</head>
+<body>
+
+{%- comment -%}
+  The home page. Its words and pictures are the front matter of index.md; this file is only the frame.
+  A line of text may use Markdown (bold, `code`); it goes through `markdownify` with its paragraph tags removed.
+{%- endcomment -%}
+
+{%- capture icon_apple -%}
+<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.2,72.2,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127.06,127.06,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59ZM128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4Z"/></svg>
+{%- endcapture -%}
+{%- capture icon_windows -%}
+<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M112,144v51.64a8,8,0,0,1-8,8,8.54,8.54,0,0,1-1.43-.13l-64-11.64A8,8,0,0,1,32,184V144a8,8,0,0,1,8-8h64A8,8,0,0,1,112,144Zm-2.87-89.78a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,32,72v40a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V60.36A8,8,0,0,0,109.13,54.22ZM216,136H136a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,216,224a8,8,0,0,0,8-8V144A8,8,0,0,0,216,136Zm5.13-102.14a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,128,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,221.13,33.86Z"/></svg>
+{%- endcapture -%}
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="{{ '/' | relative_url }}"><img src="{{ page.logo | relative_url }}" alt="{{ page.title }}"></a>
+    <nav>
+      {%- for f in page.features %}
+      <a href="#{{ f.id }}">{{ f.nav | default: f.label }}</a>
+      {%- endfor %}
+      <a href="{{ page.manual_url | relative_url }}">Manual</a>
+      <a class="btn primary small" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="label"><b>●</b> Version {{ page.version }} · macOS and Windows</div>
+    <h1>{{ page.hero.title }}</h1>
+    <p class="sub">{{ page.hero.sub }}</p>
+    <div class="cta">
+      <a class="btn primary" href="{{ page.download.mac }}">{{ icon_apple }}<span><small>Download for</small>macOS</span></a>
+      <a class="btn" href="{{ page.download.windows }}">{{ icon_windows }}<span><small>Get it from the</small>Microsoft Store</span></a>
+    </div>
+    <p class="fine">{{ page.hero.fine | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+
+    <div class="shot"><img src="{{ page.hero.image | relative_url }}" width="{{ page.hero.width }}" height="{{ page.hero.height }}" alt="{{ page.hero.alt | escape }}"></div>
+
+    <div class="formats">
+      <ul>
+        {%- for f in page.formats %}<li>{{ f }}</li>{% endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% for f in page.features -%}
+{%- assign odd = forloop.index0 | modulo: 2 -%}
+<section class="feature{% if odd == 1 %} flip{% endif %}" id="{{ f.id }}">
+  <div class="wrap">
+    <div class="text">
+      <div class="label">{{ f.label }}</div>
+      <h2>{{ f.title }}</h2>
+      <p>{{ f.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      <ul>
+        {%- for p in f.points %}
+        <li>{{ p | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
+        {%- endfor %}
+      </ul>
+      <a class="more" href="{{ f.link | relative_url }}">{{ f.link_text }} →</a>
+    </div>
+    <div class="shot"><img src="{{ f.image | relative_url }}" width="{{ f.width }}" height="{{ f.height }}" loading="lazy" alt="{{ f.alt | escape }}"></div>
+  </div>
+</section>
+
+{% endfor -%}
+
+<section class="also">
+  <div class="wrap">
+    <div class="label">{{ page.more.label }}</div>
+    <h2>{{ page.more.title }}</h2>
+    <div class="grid">
+      {%- for c in page.more.cards %}
+      <div class="card"><h3>{{ c.title }}</h3><p>{{ c.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% if page.band -%}
+<section class="band">
+  <div class="wrap">
+    <div class="text">
+      <div class="label">{{ page.band.label }}</div>
+      <h2>{{ page.band.title }}</h2>
+      <p>{{ page.band.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      <a class="more" href="{{ page.band.link | relative_url }}">{{ page.band.link_text }} →</a>
+    </div>
+    <div class="shot"><img src="{{ page.band.image | relative_url }}" width="{{ page.band.width }}" height="{{ page.band.height }}" loading="lazy" alt="{{ page.band.alt | escape }}"></div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="get" id="download">
+  <div class="wrap">
+    <div class="label">Download</div>
+    <h2>{{ page.title }} {{ page.version }}</h2>
+    <p>{{ page.download.text }}</p>
+    <div class="cta">
+      <a class="btn primary" href="{{ page.download.mac }}">{{ icon_apple }}<span><small>Download for</small>macOS</span></a>
+      <a class="btn" href="{{ page.download.windows }}">{{ icon_windows }}<span><small>Get it from the</small>Microsoft Store</span></a>
+    </div>
+    <div class="req">
+      <div class="card"><h3>macOS</h3><p>{{ page.download.mac_requirements }}</p></div>
+      <div class="card"><h3>Windows</h3><p>{{ page.download.windows_requirements }}</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>{{ page.title }}</span>
+    <nav>
+      {%- for l in page.footer %}
+      <a href="{% if l.url contains '://' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}">{{ l.text }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

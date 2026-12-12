@@ -1,0 +1,157 @@
+/* The landing page (layout `landing`). Colours, radii and type are the apps' own design tokens
+   (min-theme in the minplatform repository): Geist and Geist Mono are bundled under fonts/ (SIL OFL 1.1). */
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+
+:root {
+  --base: #111111;        /* background-base-color   gray-25  */
+  --layer-1: #1b1b1b;     /* background-layer-1      gray-50  */
+  --layer-2: #222222;     /* background-layer-2      gray-75  */
+  --fill: #2c2c2c;        /* gray-100 */
+  --border: #393939;      /* border-color-default    gray-300 */
+  --border-hover: #444444;
+  --subdued: #afafaf;     /* neutral-subdued-content gray-700 */
+  --content: #dbdbdb;     /* neutral-content         gray-800 */
+  --strong: #f2f2f2;      /* gray-900 */
+  --accent: rgb(64, 105, 253);       /* accent-background  blue-800 */
+  --accent-hover: rgb(86, 129, 255); /* blue-900 */
+  --accent-text: rgb(105, 149, 254); /* blue-1000 */
+  --mark: #e9c020;        /* the yellow of the QCView mark */
+  --r-s: 4px; --r-m: 8px; --r-l: 10px; --r-xl: 16px;
+  --wrap: 1180px;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--base); color: var(--content);
+  font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(var(--wrap), 100% - 48px); margin-inline: auto; }
+
+/* the app's small upper-case labels (detail-size, 0.06em) */
+.label {
+  font: 400 12px/1.3 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--subdued);
+}
+.label b { color: var(--mark); font-weight: 400; }
+
+/* ---------- top bar ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--base) 86%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--layer-2);
+}
+.top .wrap { display: flex; align-items: center; height: 56px; gap: 28px; }
+.top .logo img { height: 26px; width: auto; }
+.top nav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; color: var(--subdued); }
+.top nav a:hover { color: var(--strong); }
+
+/* ---------- buttons (button-primary / button-secondary) ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px;
+  border-radius: var(--r-m); font: 700 15px/1 var(--sans); white-space: nowrap;
+  border: 1px solid var(--border); background: var(--layer-2); color: var(--strong);
+  transition: background .12s, border-color .12s;
+}
+.btn:hover { background: var(--fill); border-color: var(--border-hover); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.small { height: 32px; padding: 0 12px; font-size: 13px; }
+.btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.btn span small { display: block; font: 400 11px/1.2 var(--sans); opacity: .8; margin-bottom: 2px; }
+
+/* ---------- hero ---------- */
+.hero { padding: 84px 0 0; text-align: center; }
+.hero h1 {
+  margin: 18px auto 0; max-width: 22ch;
+  font: 700 clamp(34px, 5vw, 56px)/1.06 var(--sans); letter-spacing: -0.03em; color: var(--strong);
+  text-wrap: balance;
+}
+.hero p.sub { margin: 22px auto 0; max-width: 60ch; font-size: 19px; color: var(--subdued); text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+.cta .btn { height: 52px; padding: 0 20px; text-align: left; }
+.fine { margin-top: 16px; font-size: 13px; color: var(--subdued); }
+.fine a { color: var(--content); border-bottom: 1px solid var(--border); }
+.fine a:hover { color: var(--strong); border-color: var(--subdued); }
+
+/* a screenshot in a hairline frame, the way a popover is drawn in the app */
+.shot {
+  border: 1px solid var(--border); border-radius: var(--r-l); overflow: hidden; background: #000;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.9);
+}
+.hero .shot { margin-top: 56px; border-radius: var(--r-xl); }
+
+/* ---------- formats strip ---------- */
+.formats { margin-top: 44px; padding: 18px 0; border-block: 1px solid var(--layer-2); }
+.formats ul {
+  list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px;
+}
+.formats li {
+  font: 400 12px/1 var(--mono); letter-spacing: .04em; color: var(--content);
+  padding: 7px 10px; border: 1px solid var(--border); border-radius: var(--r-s); background: var(--layer-1);
+}
+
+/* ---------- feature sections ---------- */
+.feature { padding: 104px 0 0; }
+.feature .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 56px; align-items: center; }
+.feature.flip .wrap { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+.feature.flip .text { order: 2; }
+.feature h2 {
+  margin: 14px 0 0; font: 700 clamp(28px, 3.2vw, 38px)/1.12 var(--sans); letter-spacing: -0.02em; color: var(--strong);
+  text-wrap: balance;
+}
+.feature p { margin: 16px 0 0; color: var(--subdued); font-size: 17px; text-wrap: pretty; }
+.feature ul { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--layer-2); }
+.feature li { padding: 11px 0; border-bottom: 1px solid var(--layer-2); font-size: 15px; color: var(--content); }
+.feature li strong { color: var(--strong); }
+.more { display: inline-block; margin-top: 20px; font-size: 14px; color: var(--accent-text); }
+.more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- the rest, as a grid of small cards ---------- */
+.also { padding: 112px 0 0; }
+.also h2, .get h2 {
+  margin: 12px 0 0; font: 700 clamp(26px, 3vw, 34px)/1.15 var(--sans); letter-spacing: -0.02em; color: var(--strong);
+}
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.card { padding: 20px; background: var(--layer-1); border: 1px solid var(--layer-2); border-radius: var(--r-l); }
+.card h3 { margin: 0; font: 700 15px/1.3 var(--sans); color: var(--strong); }
+.card p { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--subdued); }
+kbd, code {
+  font: 400 12px/1 var(--mono); padding: 2px 5px; border: 1px solid var(--border); border-radius: var(--r-s);
+  background: var(--layer-2); color: var(--content);
+}
+
+/* ---------- QCRAW band ---------- */
+.band { margin-top: 112px; padding: 72px 0; background: var(--layer-1); border-block: 1px solid var(--layer-2); }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 56px; align-items: center; }
+.band h2 { margin: 14px 0 0; font: 700 clamp(26px, 3vw, 34px)/1.15 var(--sans); letter-spacing: -0.02em; color: var(--strong); }
+.band p { margin: 14px 0 0; color: var(--subdued); font-size: 17px; }
+
+/* ---------- download ---------- */
+.get { padding: 112px 0 96px; text-align: center; }
+.get p { margin: 12px auto 0; max-width: 56ch; color: var(--subdued); }
+.req { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 36px auto 0; text-align: left; }
+.req .card p { font-size: 13px; }
+
+footer { border-top: 1px solid var(--layer-2); padding: 28px 0 40px; font-size: 13px; color: var(--subdued); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; margin-left: auto; }
+footer a:hover { color: var(--strong); }
+
+@media (max-width: 980px) {
+  .feature .wrap, .feature.flip .wrap, .band .wrap { grid-template-columns: 1fr; gap: 28px; }
+  .feature.flip .text { order: 0; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature { padding-top: 72px; }
+}
+@media (max-width: 620px) {
+  .top nav a:not(.btn) { display: none; }
+  .grid, .req { grid-template-columns: 1fr; }
+  .hero { padding-top: 56px; }
+}
