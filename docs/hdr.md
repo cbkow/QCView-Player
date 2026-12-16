@@ -13,6 +13,8 @@ QCView has no display mode to choose. It picks the drawing surface for the monit
 
 On both systems, HDR brightness is relative, not absolute: 100 nits in a PQ picture is shown at your display's SDR white, and a 1000-nit highlight at about ten times that, inside the display's headroom. The picture moves with the system's brightness setting like everything else on screen.
 
+Colors outside Rec.709 (P3, Rec.2020) are passed to the system on macOS and on a Windows monitor with HDR turned on, and the system fits them to the display. The 10-bit surface of a Windows SDR monitor is sRGB, so colors outside Rec.709 clip there. In minColor, OpenDRT and AgX with **Target gamut** at Rec.709 keep the picture inside Rec.709 on every display; for P3, set AgX's target to P3-D65 or leave the picture un-tone-mapped.
+
 Presets are not tagged SDR or HDR and none are dimmed: a clip's chain is the same on any display.
 
 ---

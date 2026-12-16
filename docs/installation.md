@@ -68,6 +68,11 @@ See the [QCBridge](/qcbridge/) page for installation and usage guides for the ad
 
 ## Version History
 
+What's new in 3.0.9
+
+- **Wide-gamut color on screen** — colors outside Rec.709 now reach the display. P3 and Rec.2020 pictures were held inside Rec.709 before, with color management on or off, so they looked less saturated than they are on a wide-gamut screen. OpenDRT, and AgX with its target gamut at Rec.709, still render inside Rec.709. Rec.709 clips look the same as before, and so do screenshots.
+- **Wide-gamut color on HDR outputs** — the PQ and HLG outputs carry the colors outside Rec.709 too, limited only by the output's own primaries.
+
 What's new in 3.0.8
 
 - **Camera RAW clips, with QCRAW** — QCView opens camera RAW clips through [QCRAW](/qcraw/), a separate free player. With QCRAW installed, drop a `.braw`, `.r3d` or `.nev` clip on QCView like any other media: QCView starts QCRAW in the background and receives finished frames and sound from it. Without it, QCView says so and offers a button to the page.
